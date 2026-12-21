@@ -1,0 +1,110 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg:#f7f7fa; --surface:#ffffff; --border:#e4e4ec;
+  --text:#1a1a22; --muted:#6b6b7a; --accent:#ff5c39; --accent-soft:#fff1ed;
+}
+html { scroll-behavior:smooth; }
+body { font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+
+nav.main { position:sticky; top:0; background:rgba(247,247,250,.92); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border); z-index:10; }
+nav.main .wrap { display:flex; align-items:center; justify-content:space-between;
+      min-height:64px; gap:16px; flex-wrap:wrap; padding-top:8px; padding-bottom:8px; }
+nav.main .logo { font-weight:700; letter-spacing:.5px; color:var(--text); }
+nav.main ul { display:flex; gap:20px; list-style:none; flex-wrap:wrap; }
+nav.main ul a { color:var(--text); font-size:.95rem; }
+nav.main ul a:hover { color:var(--accent); text-decoration:none; }
+nav.main ul a.active { color:var(--accent); font-weight:600; }
+
+/* Hero */
+header.hero { padding:80px 0 60px; text-align:center; }
+header.hero h1 { font-size:clamp(2.2rem,6vw,3.4rem); line-height:1.1; }
+header.hero .role { color:var(--accent); font-size:1rem; margin-top:12px;
+      letter-spacing:1px; text-transform:uppercase; }
+header.hero p { color:var(--muted); max-width:640px; margin:16px auto 0; }
+.hero-photo { width:180px; height:180px; border-radius:50%; object-fit:cover;
+      margin:0 auto 24px; display:block; border:3px solid var(--accent);
+      box-shadow:0 6px 24px rgba(255,92,57,.22); }
+@media (max-width:640px){ .hero-photo { width:140px; height:140px; } }
+.quote { font-style:italic; color:var(--text); max-width:620px; margin:24px auto 0;
+      font-size:1.35rem; border-left:3px solid var(--accent); padding:4px 0 4px 20px;
+      text-align:left; }
+@media (max-width:640px){ .quote { margin:24px 8px 0; } }
+.btn { display:inline-block; margin-top:28px; padding:14px 28px; background:var(--accent);
+      color:#fff; border-radius:10px; font-weight:600; }
+.btn:hover { opacity:.9; text-decoration:none; }
+
+/* Page head */
+header.page-head { padding:56px 0 24px; }
+header.page-head h1 { font-size:clamp(2rem,5vw,2.8rem); line-height:1.15; }
+header.page-head .role { color:var(--accent); font-size:1rem; margin-top:8px;
+      letter-spacing:1px; text-transform:uppercase; }
+header.page-head p { color:var(--muted); max-width:640px; margin-top:12px; }
+
+section { padding:56px 0; border-top:1px solid var(--border); }
+section.no-top { border-top:0; }
+h2 { font-size:1.7rem; margin-bottom:8px; }
+h2 .count { font-size:.95rem; color:var(--muted); font-weight:400; margin-left:8px; }
+.lead { color:var(--muted); margin-bottom:28px; }
+
+/* Bio block (О себе) */
+.bio { background:var(--surface); border:1px solid var(--border); border-radius:14px;
+      padding:28px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.bio p { margin-bottom:14px; }
+.bio p:last-child { margin-bottom:0; }
+.bio strong { color:var(--accent); }
+
+/* Audio demos */
+.demos { display:grid; gap:14px; }
+.demo { background:var(--surface); border:1px solid var(--border); border-radius:14px;
+      padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.demo .num { font-size:.72rem; color:var(--accent); font-weight:600; letter-spacing:1px; }
+.demo h3 { margin:4px 0 12px; font-size:1.05rem; }
+.demo audio { width:100%; height:42px; }
+
+/* Video cards */
+.videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.video-card { background:var(--surface); border:1px solid var(--border); border-radius:14px;
+      overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.video-embed { position:relative; padding-bottom:56.25%; background:#000;
+      border-radius:14px 14px 0 0; overflow:hidden; }
+.video-embed iframe,
+.video-embed video { position:absolute; inset:0; width:100%; height:100%;
+      border:0; object-fit:contain; }
+.video-card .meta { padding:14px 16px; }
+.video-card .meta h3 { font-size:1rem; margin-bottom:2px; }
+.video-card .meta p { font-size:.85rem; color:var(--muted); }
+
+/* Subnav (Работа у микрофона) */
+.subnav { border-bottom:1px solid var(--border); background:var(--bg); }
+.subnav .wrap { display:flex; gap:8px; overflow-x:auto; padding:12px 20px; }
+.subnav a { white-space:nowrap; padding:8px 14px; border-radius:8px; font-size:.88rem;
+      color:var(--text); background:var(--surface); border:1px solid var(--border); }
+.subnav a:hover { border-color:var(--accent); color:var(--accent); text-decoration:none; }
+
+/* Cards-ссылки (главная) */
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+.card-link { display:block; background:var(--surface); border:1px solid var(--border);
+      border-radius:14px; padding:24px; box-shadow:0 1px 3px rgba(0,0,0,.05);
+      color:var(--text); transition:transform .15s ease, border-color .15s ease; }
+.card-link:hover { border-color:var(--accent); text-decoration:none; transform:translateY(-2px); }
+.card-link h3 { font-size:1.15rem; margin-bottom:6px; }
+.card-link p { color:var(--muted); font-size:.9rem; }
+.card-link .arrow { color:var(--accent); margin-top:14px; font-weight:600; }
+
+/* Литрес-баннер */
+.audiobooks-box { background:var(--accent-soft); border:1px solid #ffd0c2; border-radius:14px;
+      padding:18px 22px; display:flex; align-items:center; justify-content:space-between;
+      gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+.audiobooks-box h3 { margin:0; font-size:1.05rem; }
+.audiobooks-box .btn { margin-top:0; padding:11px 20px; font-size:.92rem; }
+
+footer { padding:36px 0; text-align:center; color:var(--muted);
+      border-top:1px solid var(--border); margin-top:40px; }
+.contacts { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:18px; }
+.contacts a { background:var(--surface); border:1px solid var(--border); padding:11px 18px;
+      border-radius:10px; color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.05); font-size:.92rem; }
+.contacts a:hover { border-color:var(--accent); text-decoration:none; }
